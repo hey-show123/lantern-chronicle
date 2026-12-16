@@ -1,9 +1,37 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><title>配信停止｜ランタンクロニクル</title><meta name="robots" content="noindex"></head>
-<body><main class="simple"><div class="card"><h2 id="t">処理しています…</h2><p id="b" class="lead" style="margin:0 auto"></p><p style="margin-top:20px"><a class="btn ghost" href="./">トップへ</a></p></div></main>
-<script>
-(async()=>{const t=new URLSearchParams(location.search).get('t');const T=document.getElementById('t'),B=document.getElementById('b');
- if(!t){T.textContent='リンクが正しくありません';return}
- try{const r=await fetch('https://mxebwsikgdhzcfcwtljc.supabase.co/functions/v1/prereg/unsubscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:t})});
-  if(r.ok){T.textContent='配信を停止しました';B.textContent='今後、ご案内メールはお送りしません。ご登録のメールアドレスは削除の対象になります。'}else{T.textContent='リンクが無効か、期限が切れています';B.textContent='もういちど登録するか、hey_show.dev@outlook.jp へご連絡ください。'}
- }catch(e){T.textContent='通信できませんでした';B.textContent='時間をおいて、もういちどお試しください。'}})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05132c">
+  <title>配信停止｜ランタンクロニクル</title>
+  <link rel="icon" href="img/cover/icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="post.css">
+  <script defer src="reply.js"></script>
+</head>
+<body class="post" data-action="unsubscribe">
+  <main class="response">
+    <a class="brand" href="./">
+      <img src="img/ui/lamp.webp" width="54" height="54" alt="">
+      <span>ランタンクロニクル<small lang="en">Lantern Chronicle</small></span>
+    </a>
+    <div class="epistle">
+      <img class="courier" src="img/voyage/letter.webp" width="640" height="960" alt="">
+      <div class="words">
+        <div class="eyebrow">配信停止</div>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h1 id="t">お待ちください</h1>
+          <p id="b">メールのリンクを確認しています。</p>
+        </div>
+        <noscript><style>#t, #b { display:none }</style><p>JavaScriptを有効にして、メールのリンクを開き直してください。</p></noscript>
+        <button type="button" class="plate" id="retry" hidden>もう一度試す</button>
+        <a href="./" class="plate" id="back">公式サイトへ</a>
+      </div>
+    </div>
+    <a class="help" href="mailto:hey_show.dev@outlook.jp">お問い合わせ</a>
+  </main>
+</body>
+</html>

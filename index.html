@@ -1,177 +1,547 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
-<title>ランタンクロニクル 事前登録受付中｜英単語RPG</title>
-<meta name="description" content="覚えた英単語が、きみの力になる。英単語を選んで仲間が戦う英単語RPG「ランタンクロニクル」。2026年11月配信予定。事前登録で、みんなに特典プレゼント。">
-<link rel="canonical" href="https://lanternchronicle.com/"><meta property="og:url" content="https://lanternchronicle.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="ランタンクロニクル 事前登録受付中">
-<meta property="og:description" content="覚えた英単語が、きみの力になる。英単語RPG。事前登録で全員に特典をプレゼント。">
-<meta property="og:image" content="https://hey-show123.github.io/lantern-chronicle/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ランタンクロニクルのキービジュアル。ランタンをかかげる主人公と仲間たち">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hey-show123.github.io/lantern-chronicle/img/og.jpg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ランタンクロニクル｜英単語で戦うRPG【公式】</title>
+  <meta name="description" content="英単語の意味を選んで、ランタンに光をためよう。15秒間の正解が仲間の一斉攻撃に変わる英単語RPG「ランタンクロニクル」。iPhone・iPad向けに無料事前登録を受付中。">
+  <meta name="theme-color" content="#081630">
+  <link rel="canonical" href="https://lanternchronicle.com/">
+  <meta property="og:url" content="https://lanternchronicle.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="ランタンクロニクル｜英単語で戦うRPG">
+  <meta property="og:description" content="その一語が、世界を灯す。仲間と一緒に、ことばを取り戻す冒険へ。無料で事前登録受付中。">
+  <meta property="og:site_name" content="ランタンクロニクル">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image" content="https://lanternchronicle.com/img/cover/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="空に浮かぶ島々を背にランタンを掲げるミナと、小さな司書フィロ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="ランタンクロニクル　その一語が、世界を灯す。">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "ランタンクロニクル",
+      "alternateName": "Lantern Chronicle",
+      "description": "英単語の意味を選び、15秒間で集めた光で仲間と戦う英単語RPG。",
+      "gamePlatform": ["iPhone", "iPad"],
+      "genre": ["ロールプレイングゲーム", "英語学習"],
+      "inLanguage": "ja",
+      "url": "https://lanternchronicle.com/",
+      "image": "https://lanternchronicle.com/img/cover/share.jpg"
+    }
+  </script>
+  <link rel="icon" href="img/cover/icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/cover.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="preload" href="img/ui/brass.webp" as="image">
+  <noscript><style>
+    #sound, #menu, #motion, .controls #master-motion, .quiz, .reader-open, .prev, .next, .roster, #signup { display: none }
+    #replay, .battle-open, .motion-toggle { display: none }
+    .masthead { background-color: #05132c }
+    #turn { pointer-events: auto }
+    .sparks { display: none }
+    [data-scene] { display: none }
+    .portrait { justify-content: center }
+    .portrait noscript { width: min(78%, 410px) }
+    #register .registration { padding-bottom: 3rem }
+    :root:not(.still) #voyage { height: var(--screen) }
+    #voyage .scenery { display: none }
+  </style></noscript>
+  <script defer src="landing.js"></script>
+  <script defer src="adventure.js"></script>
+  <script defer src="registration.js"></script>
+  <script defer src="rig.js"></script>
+  <script defer src="motion.js"></script>
 </head>
-<body>
-<header class="top"><a class="brand" href="#"><img src="img/icon.webp" alt="" width="34" height="34">ランタンクロニクル</a><a class="btn mini" href="#register">事前登録</a></header>
-
-<main>
-<section class="hero" style="padding:0">
- <div class="stage" id="stage" aria-hidden="false">
-  <div class="art" id="art">
-   <picture id="heroPic"><source media="(max-width:820px)" srcset="img/hero-sp.webp"><img src="img/hero-wide.webp" alt="ランタンクロニクル。ランタンを掲げる主人公ミナと、仲間たちが夕暮れの空の島を見上げている" width="1600" height="900" fetchpriority="high"></picture>
-   <div class="lamp" id="lamp"><i class="glow"></i><i class="beam b1"></i><i class="beam b2"></i></div>
-   <canvas id="fx" aria-hidden="true"></canvas>
-  </div>
- </div>
- <div class="copy">
-  <span class="badge">事前登録 受付中！</span>
-  <h1 class="sr">ランタンクロニクル 英単語RPG</h1>
-  <p class="tag">覚えた英単語が、きみの力になる</p>
-  <p class="sub">英単語RPG ／ iPhone・iPad ／ 2026年11月 配信予定 ／ 基本プレイ無料</p>
-  <div class="cta-row"><a class="btn" href="#register">メールで事前登録する</a><span id="appstore"></span></div>
- </div>
-</section>
-
-<div class="counter"><div class="wrap">
- <p>いまの事前登録</p>
- <p class="n"><span id="count">―</span><small>人</small></p>
- <div class="bar" role="progressbar" aria-label="次の特典までの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div>
- <p class="next" id="next">特典の達成状況を読み込み中…</p>
-</div></div>
-
-<section id="movie" class="alt"><div class="wrap">
- <span class="eyebrow">PLAY MOVIE</span><h2>25秒でわかる、ランタンクロニクル</h2>
- <p class="lead">実際のゲーム画面です。英単語を選ぶだけで、仲間が戦います。</p>
- <div class="shots movie">
-  <div class="vcard reveal r-left" data-slot="video"></div>
-  <ul>
-   <li><b>タイトル → ホーム</b><br>仲間たちが迎えてくれる、灯りの世界。</li>
-   <li><b>ことばのバトル</b><br>意味を選ぶたび、コンボがつながって大ダメージ。</li>
-   <li><b>ガチャ</b><br>ランタンのひもを引いて、新しい仲間に出会おう。</li>
-  </ul>
- </div>
- <p class="note">※開発中の画面です。実際の画面と異なる場合があります。</p>
-</div></section>
-
-<section id="about"><div class="wrap">
- <span class="eyebrow">HOW TO PLAY</span><h2>覚えるほど、冒険が進む</h2>
- <p class="lead">出題は「英単語 → 日本語の意味を4つから選ぶ」だけ。むずかしい操作はありません。</p>
- <div class="frame reveal"><img src="img/battle.webp" alt="ミナのランタンの光が、4枚のカードの先にいるインクの精霊を照らしている" width="1200" height="674" loading="lazy"></div>
- <div class="steps">
-  <div class="step reveal"><b>1</b><h3>英単語を見る</h3><p>音声つき。耳でも覚えられます。</p></div>
-  <div class="step reveal"><b>2</b><h3>意味を4択で選ぶ</h3><p>正解すると仲間が攻撃！まちがえた単語は、あとでもう一度。</p></div>
-  <div class="step reveal"><b>3</b><h3>冒険が進む</h3><p>敵をたおして、ストーリーのつづきへ。</p></div>
- </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
- <span class="eyebrow">FEATURES</span><h2>遊んで、育てて、集める</h2>
- <div class="feats">
-  <div class="feat reveal"><h3>中学の基本 1,800語</h3><p>忘れかけたころに出す復習のしくみで、むりなく身につきます。</p></div>
-  <div class="feat reveal"><h3>仲間を集めて育てる</h3><p>仲間を編成して強化。進化と限界突破で、もっと強くなります。</p></div>
-  <div class="feat reveal"><h3>歴史の人物も仲間に</h3><p>ひとりひとり絵がちがう、歴史の人物たちと出会えます。</p></div>
-  <div class="feat reveal"><h3>冒険とストーリー</h3><p>ステージを進めて、灯りの消えた世界をもう一度照らそう。</p></div>
-  <div class="feat reveal"><h3>みんなで遊ぶ</h3><p>フレンド・ギルド・リーグ。みんなと目標をめざせます。</p></div>
-  <div class="feat reveal"><h3>すぐ始められる</h3><p>アカウント登録なしの「ゲスト」で、ダウンロードしてすぐ遊べます。</p></div>
- </div>
-</div></section>
-
-<section><div class="wrap">
- <span class="eyebrow">COMPANIONS</span><h2>出会える仲間たち</h2>
- <p class="lead">主人公ミナと灯りの精霊フィロのほか、世界中・歴史のなかから、いろいろな人物が仲間になります。</p>
- <div class="cast" tabindex="0" aria-label="仲間の一覧（横にスクロール）">
-  <figure><img src="img/h-aesop.webp" alt="イソップ" loading="lazy"><figcaption>イソップ</figcaption></figure>
-  <figure><img src="img/h-beethoven.webp" alt="ベートーヴェン" loading="lazy"><figcaption>ベートーヴェン</figcaption></figure>
-  <figure><img src="img/h-curie.webp" alt="キュリー" loading="lazy"><figcaption>キュリー</figcaption></figure>
-  <figure><img src="img/h-leonardo.webp" alt="レオナルド・ダ・ヴィンチ" loading="lazy"><figcaption>ダ・ヴィンチ</figcaption></figure>
-  <figure><img src="img/h-nightingale.webp" alt="ナイチンゲール" loading="lazy"><figcaption>ナイチンゲール</figcaption></figure>
-  <figure><img src="img/h-shakespeare.webp" alt="シェイクスピア" loading="lazy"><figcaption>シェイクスピア</figcaption></figure>
-  <figure><img src="img/h-musashi.webp" alt="宮本武蔵" loading="lazy"><figcaption>宮本武蔵</figcaption></figure>
-  <figure><img src="img/h-murasaki.webp" alt="紫式部" loading="lazy"><figcaption>紫式部</figcaption></figure>
-  <figure><img src="img/h-hokusai.webp" alt="葛飾北斎" loading="lazy"><figcaption>葛飾北斎</figcaption></figure>
-  <figure><img src="img/h-edison.webp" alt="エジソン" loading="lazy"><figcaption>エジソン</figcaption></figure>
- </div>
- <p class="note">ほかにもたくさん。出会えるメンバーは変わることがあります。</p>
-</div></section>
-
-<section class="alt"><div class="wrap">
- <span class="eyebrow">STORY</span><h2>ことばが消えた夜、ランタンが灯る</h2>
- <p class="lead">灯台の明かりが消え、世界から「ことば」が消えていく。見習い地図士のミナは、ランタンの精霊フィロと旅に出ます。</p>
- <div class="story"><div class="frame reveal"><img src="img/story.webp" alt="暗い灯台に向けて、ミナがランタンの光をのばしている" loading="lazy" width="1200" height="674"></div></div>
-</div></section>
-
-<section><div class="wrap">
- <span class="eyebrow">SCREEN</span><h2>ゲーム画面</h2>
- <p class="lead">バトルを中心に、遊びの流れを見てみよう。（横にスクロール）</p>
- <div class="shotrow" id="shotRow" tabindex="0" aria-label="ゲーム画面の一覧"></div>
- <p class="note">※開発中の画面です。実際の画面と異なる場合があります。</p>
-</div></section>
-
-<section class="alt" id="rewards"><canvas class="fx2" data-fx="calm" aria-hidden="true"></canvas><div class="wrap">
- <span class="eyebrow">PRE-REGISTRATION REWARDS</span><h2>みんなで集めて、みんなにプレゼント</h2>
- <p class="lead">事前登録の人数が増えるほど、特典がふえます。達成した特典は、配信から30日以内にゲームを始めた<b>全員</b>へ届きます。3,000人からは、X の抽選で当たる<b>賞品の枠</b>も開きます。</p>
- <div class="rewards" id="rewardList">
-  <div class="rw" data-n="100"><div class="p">100<small>人</small></div><img src="img/i-coin.webp" alt=""><div class="t">コイン<br>30,000枚</div><div class="st"></div></div>
-  <div class="rw" data-n="300"><div class="p">300<small>人</small></div><img src="img/i-crystal.webp" alt=""><div class="t">クリスタル10個<br>かけら30個</div><div class="st"></div></div>
-  <div class="rw" data-n="500"><div class="p">500<small>人</small></div><img src="img/i-crystal2.webp" alt=""><div class="t">クリスタル20個<br>かけら50個</div><div class="st"></div></div>
-  <div class="rw" data-n="1000"><div class="p">1,000<small>人</small></div><img src="img/i-crystal3.webp" alt=""><div class="t">クリスタル30個<br>コイン50,000枚<br>かけら100個</div><div class="st"></div></div>
-  <div class="rw" data-n="3000"><div class="p">3,000<small>人</small></div><img src="img/i-crystal4.webp" alt=""><div class="t">クリスタル50個<br>かけら200個<br>＋限定のホーム背景</div><div class="pz">賞品の枠：AirPods 1名</div><div class="st"></div></div>
-  <div class="rw" data-n="5000"><div class="p">5,000<small>人</small></div><img src="img/i-crystal4.webp" alt=""><div class="t">クリスタル50個<br>かけら300個</div><div class="pz">賞品の枠：Nintendo Switch 2 1名</div><div class="st"></div></div>
-  <div class="rw" data-n="10000"><div class="p">10,000<small>人</small></div><img src="img/i-crystal4.webp" alt=""><div class="t">クリスタル100個<br>＋限定の仲間</div><div class="pz">賞品の枠：約8万円の賞品 1名</div><div class="st"></div></div>
- </div>
- <p class="fine">※特典は配信後、プレゼントボックスに届きます。受け取りは、配信から30日以内にゲームを始めた全員が対象です（事前登録のメールアドレスとの紐づけは不要）。「賞品の枠」の抽選は X（@lanchro_info）で行います。応募のしかたは<a href="contest.html">応募規約</a>をご覧ください（企画の開始前は、応募できません）。事前登録は、抽選の応募の条件ではありません。AirPods は Apple Inc.、Nintendo Switch は任天堂の商標です。本企画は各社とは関係ありません。内容は予告なく変更することがあります。</p>
-</div></section>
-
-<section class="reg" id="register"><canvas class="fx2" data-fx="calm" aria-hidden="true"></canvas><div class="wrap">
- <span class="eyebrow">REGISTER</span><h2>事前登録する</h2>
- <p class="lead">メールアドレスを入れるだけ。配信の日に、お知らせのメールをお届けします。</p>
- <p class="beta" id="beta" hidden><b>βテスター募集中（無料・先着500人）</b><br>配信より先に遊べます。事前登録のあとに、TestFlight の参加リンクが出ます。限定の特典つき。</p>
- <div class="card">
-  <form id="form" novalidate>
-   <label class="f" for="email">メールアドレス</label>
-   <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-   <div class="hp" aria-hidden="true"><label>website<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
-   <label class="chk"><input id="consent" type="checkbox" required><span>下の「取り扱いについて」に同意します。</span></label>
-   <button class="btn" id="submit" type="submit">事前登録する</button>
-   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  </form>
-  <div class="priv"><b>取り扱いについて</b><br>
-   ・集めるのは、メールアドレスだけです。<br>
-   ・使いみちは、ランタンクロニクルの配信・特典・お知らせのご案内のみです。ほかの目的や第三者への提供はしません。<br>
-   ・ご案内の配信が終わったら削除します。やめたいときは、メール内のリンクか、<a href="mailto:hey_show.dev@outlook.jp">hey_show.dev@outlook.jp</a> へご連絡ください。いつでも削除します。<br>
-   ・アプリそのものの取り扱いは<a href="https://hey-show123.github.io/lantern-legal/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>をご覧ください。</div>
- </div>
- <div class="sns" data-sns hidden><p>最新のお知らせは、公式SNSで出しています。</p><div class="sns-row">
-  <a class="btn ghost" data-sns-link="x" hidden href="#" target="_blank" rel="noopener">X</a>
-  <a class="btn ghost" data-sns-link="tiktok" hidden href="#" target="_blank" rel="noopener">TikTok</a>
-  <a class="btn ghost" data-sns-link="instagram" hidden href="#" target="_blank" rel="noopener">Instagram</a>
-  <a class="btn ghost" data-sns-link="youtube" hidden href="#" target="_blank" rel="noopener">YouTube</a></div></div>
-</div></section>
-
-<section class="alt"><div class="wrap" style="max-width:760px">
- <span class="eyebrow">FAQ</span><h2>よくある質問</h2>
- <details><summary>お金はかかりますか？</summary><p>事前登録は無料です。ゲームも基本プレイ無料で、アプリ内課金があります。</p></details>
- <details><summary>どの機種で遊べますか？</summary><p>まずは iPhone・iPad（iOS）で配信予定です。</p></details>
- <details><summary>特典はどうやって受け取りますか？</summary><p>配信から30日以内にゲームを始めると、プレゼントボックスに届きます。事前登録の人数で達成した特典（コイン・クリスタル・かけら・限定のホーム背景・限定の仲間）が、全員に配られます。</p></details>
- <details><summary>プレゼントの抽選はありますか？</summary><p>X（@lanchro_info）で、英単語クイズつきの抽選をします。事前登録の人数が増えると、当たる賞品の枠もふえます。応募のしかたは<a href="contest.html">応募規約</a>に書いてあります。事前登録をしていなくても応募できます。</p></details>
- <details><summary>子どもでも使えますか？</summary><p>中学で習う英単語が中心です。保護者の方のメールアドレスでの登録をおすすめします。</p></details>
- <details><summary>登録をやめたいです</summary><p>届いたメールの配信停止リンクから、いつでもやめられます。<a href="mailto:hey_show.dev@outlook.jp">hey_show.dev@outlook.jp</a> へのご連絡でも削除します。</p></details>
-</div></section>
-</main>
-
-<footer><nav aria-label="フッター">
- <a href="https://hey-show123.github.io/lantern-legal/terms.html">利用規約</a>
- <a href="https://hey-show123.github.io/lantern-legal/privacy.html">プライバシーポリシー</a>
- <a href="https://hey-show123.github.io/lantern-legal/tokushoho.html">特定商取引法に基づく表記</a>
- <a href="contest.html">企画の応募規約</a>
- <a href="https://hey-show123.github.io/lantern-legal/">サポート・お問い合わせ</a>
- <a data-sns-link="x" hidden href="#" target="_blank" rel="noopener">公式X</a>
- <a data-sns-link="tiktok" hidden href="#" target="_blank" rel="noopener">TikTok</a>
- <a data-sns-link="instagram" hidden href="#" target="_blank" rel="noopener">Instagram</a>
- <a data-sns-link="youtube" hidden href="#" target="_blank" rel="noopener">YouTube</a></nav>
- <p>お問い合わせ：<a href="mailto:hey_show.dev@outlook.jp">hey_show.dev@outlook.jp</a></p>
- <p>© 2026 ランタンクロニクル</p>
- <p style="margin-top:8px">App Store は Apple Inc. のサービスマークです。</p></footer>
-<script src="hero.js"></script>
-<script src="media.js"></script>
-<script src="app.js"></script>
-</body></html>
+<body id="top" data-edition="official">
+  <a href="#main" class="skip">本文へ移動</a>
+  <header class="masthead">
+    <a class="brand" href="#top" title="ページの先頭へ">
+      <img src="img/ui/lamp.webp" width="54" height="54" alt="">
+      <span>ランタンクロニクル<small lang="en">Lantern Chronicle</small></span>
+    </a>
+    <nav id="navigation" aria-label="メインメニュー">
+      <a href="#about">ゲーム紹介</a>
+      <a href="#story">物語</a>
+      <a href="#characters">キャラクター</a>
+      <a href="#rewards">事前登録特典</a>
+      
+      <a href="#faq">よくある質問</a>
+      <button type="button" class="motion-toggle" aria-pressed="false">演出を一時停止</button>
+    </nav>
+    <div class="controls">
+      <button id="sound" aria-label="Sound Off　BGMと効果音" aria-pressed="false" type="button">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="mute" d="m17 9 5 6m0-6-5 6"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+        <span lang="en">Sound <b>Off</b></span>
+      </button>
+      <button id="master-motion" type="button" aria-pressed="false" aria-label="演出を一時停止" title="演出を一時停止">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32">
+          <circle class="scale" fill="none" cx="16" cy="16" r="14"></circle>
+          <circle class="index" fill="none" cx="16" cy="16" r="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+          <path class="stop" d="M13 11v10m6-10v10"/><path class="start" d="M13 10v12l10-6z"/>
+        </svg>
+      </button>
+      <a class="plate compact" href="#register">事前登録</a>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="メニュー">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="bars" d="M2 5h20M2 12h20M2 19h20"/><path class="cross" d="M4 4l16 16M4 20 20 4"/></svg>
+      </button>
+    </div>
+    <div class="thread" aria-hidden="true"><i></i></div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="firmament">
+        <picture class="sky">
+          <source media="(min-width: 540px) and (max-width: 1366px) and (orientation: portrait), (min-width: 460px) and (max-width: 539px) and (orientation: portrait) and (min-aspect-ratio: 4/7)" type="image/avif" srcset="img/cover/tablet.avif">
+          <source media="(min-width: 540px) and (max-width: 1366px) and (orientation: portrait), (min-width: 460px) and (max-width: 539px) and (orientation: portrait) and (min-aspect-ratio: 4/7)" type="image/webp" srcset="img/cover/tablet.webp" data-rig="tablet">
+          <source media="(max-width: 384px) and (max-resolution: 2dppx), (max-width: 426px) and (max-resolution: 1.8dppx)" type="image/avif" srcset="img/cover/portrait-768.avif">
+          <source media="(max-width: 479px) and (max-resolution: 2dppx), (max-width: 539px) and (orientation: portrait) and (max-resolution: 2dppx)" type="image/avif" srcset="img/cover/portrait-812.avif">
+          <source media="(max-width: 479px), (max-width: 1366px) and (orientation: portrait)" type="image/avif" srcset="img/cover/portrait.avif">
+          <source media="(max-width: 479px), (max-width: 1366px) and (orientation: portrait)" type="image/webp" srcset="img/cover/portrait.webp" data-rig="portrait">
+          <source type="image/avif" srcset="img/cover/sky.avif">
+          <img src="img/cover/sky.webp" data-rig="sky" fetchpriority="high" width="1672" height="941" alt="星空の下、本を抱えたミナがランタンを掲げる。小さな司書フィロの向こうに、空に浮かぶ街が見える。">
+        </picture>
+        <div class="sparks" aria-hidden="true">
+          <div class="meteor-field"></div>
+          <i class="halo"></i><i class="lamp-star"></i>
+          <div class="meridian"><i></i></div>
+          <div class="meridian second"><i></i></div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="genre">英単語で戦うRPG</p>
+        
+        <h1><span class="sr">ランタンクロニクル　</span><span class="cover-line">その一語が、</span><br><span class="cover-line">世界を<em>灯す。</em></span></h1>
+        <p class="lead">正解するたび、ランタンに光がともる。<br>15秒で集めた光を、仲間の一斉攻撃に。</p>
+        
+        
+        <div class="actions">
+          <a class="plate cta" href="#register">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="icon"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            <span>無料で事前登録</span>
+          </a>
+          <a class="movie" id="movie" href="img/chronicle.mp4" aria-haspopup="dialog">
+            <img src="img/ui/play.webp" width="54" height="54" alt="">
+            <span>公式PVを見る<small lang="en">Trailer　0:45</small></span>
+          </a>
+        </div>
+        <p class="devices">iPhone・iPad 配信予定<span aria-hidden="true">｜</span>基本プレイ無料（アプリ内課金あり）</p>
+        
+      </div>
+      <a class="scroll" href="#voyage">
+        <span>本をひらく</span>
+        <svg aria-hidden="true" viewBox="0 0 32 20" class="icon"><path d="m2 3 14 10L30 3M9 12l7 5 7-5"/></svg>
+      </a>
+      <button id="motion" type="button" aria-pressed="false" aria-label="演出を一時停止" title="演出を一時停止">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="stop" d="M8 5v14m8-14v14"/><path class="start" d="M7 5v14l12-7z"/></svg>
+      </button>
+    </div>
+    <section id="voyage" class="voyage" aria-labelledby="voyage-label">
+      <div class="stage">
+        <h2 id="voyage-label" class="sr">飛び出す絵本　旅のはじまり</h2>
+        <p class="sr">古本屋で見つけた一冊の本。星灯りの港から紙風の回廊へ。次のページには、雨に包まれた書庫が広がります。</p>
+        <div class="scenery" aria-hidden="true">
+          <img class="horizon" data-scene="img/voyage/horizon.webp" width="1344" height="756" alt="">
+          <img class="weather corridor" data-scene="img/voyage/wind.webp" width="900" height="300" alt="">
+          <img class="weather archive" data-scene="img/voyage/rain.webp" width="900" height="300" alt="">
+          <div class="cloud-bank">
+            <img class="west" data-scene="img/voyage/cloud.webp" width="920" height="460" alt="">
+            <img class="east" data-scene="img/voyage/cloud.webp" width="920" height="460" alt="">
+          </div>
+          <div class="bookspace">
+            <img id="paper-cover" data-scene="img/voyage/closed.webp" width="901" height="954" alt="">
+            <img id="paper-still" data-scene="img/voyage/harbor.webp" width="904" height="528" alt="">
+            <canvas id="pages" width="1" height="1"></canvas>
+            <div class="flare"></div>
+            <div class="beam"><i></i></div>
+          </div>
+          <div class="wind"></div>
+        </div>
+        <div class="leaf-index" role="group" aria-label="絵本のページ" hidden>
+          <button type="button" aria-label="01ページ目　星灯りの港" aria-pressed="true">01</button>
+          <button type="button" aria-label="02ページ目　紙風の回廊" aria-pressed="false">02</button>
+          <button type="button" aria-label="03ページ目　雨音アーカイブ" aria-pressed="false">03</button>
+        </div>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <small lang="en">Prologue</small>
+          <p aria-hidden="true">はじまりは、一冊の本。</p>
+          <p aria-hidden="true">めくった先に、海があった。</p>
+          <p>ここは、星灯りの港。</p>
+          <p aria-hidden="true">紙風の回廊をぬけて、</p>
+          <p aria-hidden="true">雨音アーカイブへ。</p>
+        </div>
+        <div class="scene-tools">
+          <button type="button" id="unfold" hidden>
+            <img src="img/ui/play.webp" width="34" height="34" loading="lazy" alt="">
+            <span>本をひらく</span>
+          </button>
+          <a href="#about" class="forward">英単語を試す<img src="img/ui/next.webp" width="27" height="27" loading="lazy" alt=""></a>
+        </div>
+        <noscript><img class="fallback" src="img/world/unbound.webp" loading="lazy" alt="開いた本から立ち上がる港の街"></noscript>
+      </div>
+    </section>
+    <section id="about" class="paper" aria-labelledby="how-title">
+      <div class="spread">
+        <div class="game-copy">
+          <p class="eyebrow" lang="en">How to play</p>
+          <h2 id="how-title">まずは一問、<br class="only-small">解いてみよう。</h2>
+          <p><span>英単語の意味を選んで、光を集めよう。</span><span>中学の基本1,800語から英検準1級レベルまで、</span><span>忘れかけた単語には、また出会えます。</span></p>
+          <div class="quiz" role="group" aria-label="お試し英単語クイズ">
+            <div class="question">
+              <p class="step">お試し <b id="round">1 / 3</b></p>
+              <div class="word-group">
+                <h3 id="word" tabindex="-1" lang="en">light</h3>
+                <button type="button" class="pronounce" aria-label="発音を聞く" title="発音を聞く"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+              </div>
+              <img id="wicks" src="img/ui/charge-0.webp" loading="lazy" width="183" height="123" alt="集めた光は0個">
+            </div>
+            <div class="answers"></div>
+            <div class="feedback">
+              <p id="verdict" role="status">時間制限なし。ぴったりの意味を選ぼう。</p>
+              <button type="button" id="advance" hidden>次の問題へ</button>
+            </div>
+            <div class="quiz-actions">
+              <a class="plate" id="quiz-join" href="#register" hidden>配信のお知らせを受け取る</a>
+              <button type="button" class="challenge-link" aria-haspopup="dialog" aria-controls="battle">
+                <img src="img/ui/hourglass.webp" width="48" height="48" alt="" loading="lazy">
+                <span>15秒バトルに挑戦</span>
+                <img class="go" src="img/ui/next.webp" alt="" width="30" height="30" loading="lazy">
+              </button>
+            </div>
+          </div>
+          <noscript>お試しクイズを遊ぶにはJavaScriptを有効にしてください。</noscript>
+        </div>
+        <figure class="demo">
+          <div class="phone">
+            <img src="img/phone.webp" width="660" height="1377" loading="lazy" alt="">
+            <video id="turn" loading="lazy" poster="img/world/preview.webp" src="img/turn.mp4" controls playsinline muted preload="none" aria-label="開発版のバトル映像" aria-describedby="turn-text"></video>
+            <button type="button" id="replay" aria-label="バトル映像を再生" aria-pressed="false">
+              <img src="img/ui/play.webp" alt="" width="66" height="66" loading="lazy">
+              <span class="pause" hidden>一時停止</span>
+            </button>
+          </div>
+          <span id="turn-text" class="sr">音声のないゲーム映像です。5人の前衛を選び、制限時間15秒で英単語と日本語の意味を組み合わせます。11回の正解が光に変わり、仲間が一斉に攻撃します。</span>
+          <figcaption>バトル映像　26秒<span>開発中のゲーム画面です。</span></figcaption>
+        </figure>
+      </div>
+      
+    </section>
+    
+    <section id="story" aria-label="物語">
+      <img class="panorama" data-scene="img/world/unbound.webp" width="1672" height="941" alt="">
+      <noscript><img class="panorama" loading="lazy" src="img/world/unbound.webp" width="1672" height="941" alt=""></noscript>
+      <div class="story-copy">
+        <p class="eyebrow" lang="en">Story</p>
+        <h2>「たすけて！」<br>本の中から、声がした。</h2>
+        <p>雨の日曜日。古本屋の地下で、<br>ミナは一冊の古い本を見つけた。<br>最初のページを開いた、そのとき——</p>
+        <p>墨に覆われた世界で待っていたのは、<br>ランタンに住む小さな司書、フィロ。</p>
+        <button class="reader-open plate dark" type="button" aria-haspopup="dialog" aria-controls="reader">
+          <img src="img/ui/book.webp" width="38" height="38" alt="" loading="lazy">
+          序章を先読み
+        </button>
+      </div>
+    </section>
+    <section id="characters" aria-labelledby="cast-title">
+      <img class="constellations" data-scene="img/world/stars.webp" width="1672" height="941" alt="">
+      <div class="cast">
+        <div class="cast-copy">
+          <p class="eyebrow" lang="en">Characters</p>
+          <h2 id="cast-title">旅の仲間たち</h2>
+          <div class="bio" aria-live="polite" aria-atomic="true">
+            <div class="entry-line">
+              <p id="role">星図師見習い</p>
+              <span class="folio-number" aria-hidden="true"><b>01</b> / 06</span>
+            </div>
+            <h3 id="name">ミナ・ヴェイル</h3>
+            <p id="roman" lang="en">Mina Vale</p>
+            <p id="profile">古本屋の地下で、不思議な本を開いた女の子。おじいちゃんが手作りしてくれた単語カードを手に、フィロと灯台を目指す。</p>
+          </div>
+          <div class="roster" role="group" aria-label="紹介する仲間を選ぶ"></div>
+        </div>
+        <div class="portrait">
+          <div class="orbit" aria-hidden="true"></div>
+          <button type="button" class="prev" aria-label="前の仲間"></button>
+          <canvas id="cast-pages" width="1" height="1" aria-hidden="true"></canvas>
+          <img id="heroine" data-scene="img/cast/mina-vale.webp" alt="ミナ・ヴェイル" loading="lazy" width="640" height="640">
+          <noscript><img src="img/cast/mina-vale.webp" alt="ミナ・ヴェイル" loading="lazy" width="640" height="640"></noscript>
+          <button type="button" class="next" aria-label="次の仲間"></button>
+        </div>
+      </div>
+    </section>
+    
+    <section id="rewards" class="paper">
+      <div class="rewards-top">
+        <div>
+          <p class="eyebrow" lang="en">Rewards</p>
+          <h2>みんなで増やす、<br>事前登録特典。</h2>
+          <p><span>登録人数に応じて、特典は全7段階。</span><span>配信から30日以内に遊び始めた方全員に、</span><span>達成した分をまとめてプレゼント。</span></p>
+          <div class="progress" hidden>
+            <p><b id="total"></b><span id="target"></span></p>
+            <p class="next-reward" hidden></p>
+            <div class="track" role="progressbar" aria-label="次の特典まで" aria-valuemin="0"><div></div></div>
+          </div>
+          
+        </div>
+        <div class="treasure">
+          <img src="img/world/rewards.webp" width="640" height="640" loading="lazy" alt="">
+          
+          <img src="img/filo.webp" width="221" height="300" alt="ランタンから顔を出すフィロ" loading="lazy">
+        </div>
+      </div>
+      <details class="ladder">
+        <summary>全7段階のゲーム内特典を見る</summary>
+        <ol>
+          <li data-count="100"><b>100人</b><span>コイン30,000枚</span></li>
+          <li data-count="300"><b>300人</b><span>クリスタル10個、かけら30個</span></li>
+          <li data-count="500"><b>500人</b><span>クリスタル20個、かけら50個</span></li>
+          <li data-count="1000"><b>1,000人</b><span>クリスタル30個、コイン50,000枚、かけら100個</span></li>
+          <li data-count="3000"><b>3,000人</b><span>クリスタル50個、かけら200個、限定ホーム背景</span></li>
+          <li data-count="5000"><b>5,000人</b><span>クリスタル50個、かけら300個</span></li>
+          <li data-count="10000"><b>10,000人</b><span>クリスタル100個、限定の仲間（登場予定）</span></li>
+        </ol>
+        <p>特典はゲーム内のプレゼントボックスに届きます。メールアドレスとゲームの連携は必要ありません。</p>
+      </details>
+      <a class="plate dark reward-join" href="#register">無料で事前登録</a>
+    </section>
+    <section id="register" aria-label="事前登録">
+      <img class="panorama" data-scene="img/lighthouse.webp" width="1672" height="941" alt="">
+      <noscript><img class="panorama" loading="lazy" src="img/lighthouse.webp" width="1672" height="941" alt=""></noscript>
+      <div class="registration">
+        <p class="eyebrow" lang="en">Pre-registration</p>
+        <h2><span class="long-title">冒険の始まりを、<br class="only-small">メールでお届け。</span><span class="quick-title">無料で事前登録</span></h2>
+        <p>配信日にメールでお知らせします。</p>
+        <p id="beta" hidden>事前登録後にTestFlightのβテストに参加できます。</p>
+        <template data-site="store"><a id="store" class="plate" target="_blank" rel="noopener">App Storeで予約注文</a></template>
+        <form id="signup" method="post" novalidate>
+          <label for="email">メールアドレス</label>
+          <input id="email" type="email" required maxlength="254" inputmode="email" autocomplete="email" spellcheck="false" placeholder="you@example.com">
+          <label class="trap" aria-hidden="true">Website<input id="website" tabindex="-1" autocomplete="off"></label>
+          <label class="agree"><input id="consent" type="checkbox" required><span>メールアドレスの取り扱いに同意する</span></label>
+          <details class="policy">
+            <summary>メールアドレスの取り扱い</summary>
+            <p>ランタンクロニクルの配信や特典などのご案内にのみ使います。第三者への提供は行わず、案内が終わり次第削除します。配信停止・削除はメール内のリンクか、<a href="mailto:hey_show.dev@outlook.jp">お問い合わせ</a>からいつでもご依頼いただけます。</p>
+          </details>
+          <button type="submit" class="plate cta" disabled>無料で事前登録する</button>
+        </form>
+        <img id="waiting" class="seal" hidden loading="lazy" src="img/ui/mail.webp" width="160" height="160" alt="">
+        <img id="welcome" class="seal" hidden loading="lazy" src="img/ui/welcome.webp" width="98" height="176" alt="">
+        <p id="message" tabindex="-1" role="status" aria-live="polite"></p>
+        <button id="reenter" type="button" hidden>メールアドレスを入力し直す</button>
+        <template data-site="beta"><a class="testflight" target="_blank" rel="noopener">TestFlightでβテストに参加</a></template>
+        <noscript><p>メールでの事前登録にはJavaScriptが必要です。<br>お困りの方は<a href="mailto:hey_show.dev@outlook.jp">運営窓口</a>までご連絡ください。</p></noscript>
+      </div>
+    </section>
+    <section id="faq" class="paper">
+      <p class="eyebrow" lang="en">FAQ</p>
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <details>
+          <summary>どの端末で遊べますか？</summary>
+          <p>iPhone・iPad向けに配信予定です。配信が始まったら、事前登録したメールアドレスにお知らせします。</p>
+        </details>
+        <details>
+          <summary>無料で遊べますか？</summary>
+          <p>事前登録も基本プレイも無料です。ゲーム内には有料のアイテムやプレミアムプランもあります。</p>
+        </details>
+        <details>
+          <summary>英語が苦手でも大丈夫ですか？</summary>
+          <p>中学の基本英単語1,800語から始められます。発音を聞きながら意味を選び、忘れかけた頃にもう一度復習できます。物語には日本語訳がついています。</p>
+        </details>
+        <details>
+          <summary>どのレベルの英単語を学べますか？</summary>
+          <p>中学の基本英単語に加えて、英検準2級・2級・準1級レベルのコースも選べます。</p>
+        </details>
+        <details>
+          <summary>特典はどこで受け取れますか？</summary>
+          <p>配信開始から30日以内にゲームを始めると、達成した特典がゲーム内のプレゼントボックスに届きます。登録したメールアドレスでのログインは不要です。</p>
+        </details>
+        <details>
+          <summary>登録を取り消すには？</summary>
+          <p>お知らせメール内の配信停止リンクからいつでも解除できます。<a href="mailto:hey_show.dev@outlook.jp">運営窓口</a>でも削除を受け付けています。</p>
+        </details>
+      </div>
+      <a class="plate dark" href="#register">事前登録へ</a>
+    </section>
+  </main>
+  <footer>
+    <a href="#top" aria-label="ページの先頭へ"><img class="logo" src="img/world/title.webp" alt="Lantern Chronicle" loading="lazy" width="540" height="245"></a>
+    <p class="title">ランタンクロニクル</p>
+    <a class="switch-site" href="lp/">15秒バトルに挑戦</a>
+    <div class="socials">
+      <template data-site="x"><a data-network="x" target="_blank" rel="noopener">公式X</a></template>
+      <template data-site="tiktok"><a data-network="tiktok" target="_blank" rel="noopener">TikTok</a></template>
+      <template data-site="instagram"><a data-network="instagram" target="_blank" rel="noopener">Instagram</a></template>
+      <template data-site="youtube"><a data-network="youtube" target="_blank" rel="noopener">YouTube</a></template>
+    </div>
+    <button type="button" class="share" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>このページをシェア</button>
+    <p class="copy-link" hidden><a href="https://lanternchronicle.com/">https://lanternchronicle.com/</a></p>
+    <nav aria-label="関連情報">
+      <a href="https://hey-show123.github.io/lantern-legal/">サポート・お問い合わせ</a>
+      <a href="https://hey-show123.github.io/lantern-legal/terms.html">利用規約</a>
+      <a href="https://hey-show123.github.io/lantern-legal/privacy.html">プライバシーポリシー</a>
+      <a href="https://hey-show123.github.io/lantern-legal/tokushoho.html">特定商取引法に基づく表記</a>
+    </nav>
+    <small class="trademark">英検®は、公益財団法人 日本英語検定協会の登録商標です。このコンテンツは、公益財団法人 日本英語検定協会の承認や推奨、その他の検討を受けたものではありません。</small>
+    <small>© 2026 ランタンクロニクル</small>
+  </footer>
+  <dialog id="letter" aria-label="メールで無料事前登録">
+    <div class="letter-sheet">
+      <div class="letter-art" aria-hidden="true">
+        <img width="600" height="900" alt="">
+      </div>
+      <div class="letter-body">
+        <div id="post-office"></div>
+        <button type="button" id="letter-done" class="plate" hidden>冒険に戻る</button>
+      </div>
+      <button type="button" id="fold" aria-label="事前登録画面を閉じる" autofocus>×</button>
+    </div>
+  </dialog>
+  <dialog id="cinema" aria-label="ランタンクロニクル 公式PV">
+    <div class="screening">
+      <div class="film-head">
+        <p>公式PV <small lang="en">Lantern Chronicle</small></p>
+        <button type="button" id="film-read" aria-controls="film-text" aria-expanded="false">映像を読む</button>
+        <button class="close" type="button" aria-label="動画を閉じる" autofocus>×</button>
+      </div>
+      <div class="film-body">
+        <div class="projector">
+          <video id="pv" controls playsinline preload="none" aria-label="公式PV。ミナとフィロの旅、英単語バトル、歴史の仲間たちを字幕と音楽で紹介">
+            <track id="film-sounds" kind="captions" label="日本語" srclang="ja">
+          </video>
+          <div id="film-end" hidden>
+            <p>ランタンクロニクル</p>
+            <a class="plate" id="film-join" href="#register">無料で事前登録</a>
+            <button type="button" id="film-replay"><img data-scene="img/ui/play.webp" alt="" width="30" height="30">もう一度見る</button>
+          </div>
+        </div>
+        <div id="film-index" role="group" aria-label="見たい場面から再生">
+          <button type="button" data-at="0" aria-current="true">
+            <picture><img data-scene="img/film/start.webp" alt="" width="384" height="216"></picture>
+            <span><small>00:00</small>旅の始まり</span>
+          </button>
+          <button type="button" data-at="12">
+            <picture><img data-scene="img/film/shore.webp" alt="" width="384" height="216"></picture>
+            <span><small>00:12</small>英単語クイズ</span>
+          </button>
+          <button type="button" data-at="15.5">
+            <picture><img data-scene="img/film/battle.webp" alt="" width="384" height="216"></picture>
+            <span><small>00:15</small>15秒バトル</span>
+          </button>
+          <button type="button" data-at="28.8">
+            <picture><img data-scene="img/film/party.webp" alt="" width="384" height="216"></picture>
+            <span><small>00:28</small>旅の仲間</span>
+          </button>
+        </div>
+      </div>
+      <div id="film-text" role="region" aria-label="公式PVの内容" tabindex="0" hidden>
+        <h2>その一語が、光になる。</h2>
+        <p>音楽とともに、空に浮かぶ港が現れる。本の中の世界で、消えかけた灯台の光。ミナとフィロの旅が始まる。</p>
+        <h3>「shore」は、岸？　それとも、湖？</h3>
+        <p>前衛は5人。正解は「岸」！　英単語の意味を選ぶとランタンが光り、正解音が続く。15秒でためた光を使い、仲間と一斉攻撃。敵の反撃に備えよう。</p>
+        <h3>旅の仲間</h3>
+        <p>物語をつむぐ平安の才女、紫式部。空を夢見た万能の発明家、ダ・ヴィンチ。大図書館を守る港の女王、クレオパトラ。ページをめくる音とともに仲間たちが現れる。</p>
+        <h3>覚えたことばで、世界に灯りを。</h3>
+        <p>ランタンを手に駆け出すミナ。音楽が静かに終わり、「ランタンクロニクル」のタイトルと事前登録の案内が映る。</p>
+      </div>
+      <p id="movie-error" role="alert" hidden>映像を読み込めませんでした。通信環境を確認して、もう一度お試しください。</p>
+    </div>
+  </dialog>
+  
+  <dialog id="reader" class="folio reader" aria-labelledby="book-title">
+    <div class="panel-heading">
+      <h2 id="book-title">序章　床の下の声</h2>
+      <button type="button" class="dismiss" aria-label="先読みを閉じる">×</button>
+    </div>
+    <div class="panels">
+      <div class="scene">
+        <img id="scene-art" alt="" loading="lazy" src="img/world/shop.webp" width="1672" height="941">
+      </div>
+      <div class="script-leaf">
+        <div id="line" aria-live="polite" aria-atomic="true">
+          <p id="speaker" class="rival"></p>
+          <p id="english" class="verse" lang="en"></p>
+          <p id="translation" class="verse"></p>
+        </div>
+        <div class="study-tools">
+          <button id="vocab" type="button" title="単語の発音を聞く"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span lang="en"></span><span class="meaning"></span><span class="sr">　発音を聞く</span></button>
+          <button type="button" id="show-translation" aria-controls="translation" aria-expanded="true">訳を隠す</button>
+        </div>
+      </div>
+    </div>
+    <div class="turn-page">
+      <button type="button" id="page-prev">前へ</button>
+      <span id="page-no" lang="en"></span>
+      <button type="button" id="page-next" autofocus>次へ</button>
+    </div>
+    <p class="audio-alert" role="status"></p>
+  </dialog>
+  
+  <dialog id="battle" class="folio battle" aria-labelledby="battle-title">
+    <div class="panel-heading">
+      <h2 id="battle-title">15秒バトル</h2>
+      <button type="button" class="dismiss" aria-label="15秒バトルを閉じる">×</button>
+    </div>
+    <div class="demo-start">
+      <img class="splash" alt="ミナとフィロが、ランタンの光で墨のおばけに立ち向かう" loading="lazy" src="img/world/battle.webp" width="1010" height="568">
+      <div class="prelude">
+        <h3>15秒で、何語わかる？</h3>
+        <p>英単語の意味を選んで、光を集めよう。<br>間違えた単語は最後に復習できます。</p>
+        <button id="start" type="button" class="plate dark" autofocus>バトル開始</button>
+        <p class="aside">このページで遊べる体験版です。</p>
+      </div>
+    </div>
+    <div class="duel" hidden>
+      <div class="field">
+        <img class="monster" src="img/world/shade.webp" loading="lazy" alt="" width="136" height="136">
+        <img class="vessel" src="img/ui/lantern-lit.webp" loading="lazy" alt="" width="74" height="92">
+        <p class="score">集めた光<b id="power">0</b></p>
+        <button class="suspend" type="button">一時停止</button>
+        <div class="timer"><span id="time-left" role="timer">15</span> 秒</div>
+      </div>
+      <div class="duration" aria-hidden="true"><div></div></div>
+      <div class="deck">
+        <h3 tabindex="-1" id="battle-word" lang="en" aria-live="polite"></h3>
+        <p class="judgement" role="status"></p>
+        <div class="duel-answers" id="match">
+          <button type="button" aria-keyshortcuts="1"></button>
+          <button type="button" aria-keyshortcuts="2"></button>
+          <button type="button" aria-keyshortcuts="3"></button>
+          <button type="button" aria-keyshortcuts="4"></button>
+        </div>
+      </div>
+    </div>
+    <div class="prelude rest" hidden>
+      <img src="img/ui/hourglass.webp" loading="lazy" alt="" width="80" height="80">
+      <h3>一時停止中</h3>
+      <p id="remaining"></p>
+      <button type="button" id="resume" class="plate dark">バトルを再開</button>
+    </div>
+    <div class="tally" hidden>
+      <div class="recap">
+        <img alt="" id="cheer" src="img/ui/filo-happy.webp" loading="lazy" width="112" height="144">
+        <div>
+          <p class="eyebrow" lang="en">Result</p>
+          <h3 class="result-title" tabindex="-1"></h3>
+          <p id="feedback-summary"></p>
+        </div>
+      </div>
+      <div class="missed" hidden>
+        <p>間違えた単語の発音を聞いてみよう。</p>
+        <ul></ul>
+      </div>
+      <p class="audio-alert" role="status"></p>
+      <div class="play-again">
+        <button type="button" id="retry" class="plate dark">もう一度</button>
+        <a class="plate" href="#register">無料で事前登録</a>
+      </div>
+    </div>
+  </dialog>
+  <audio id="music" src="audio/bgm_title.m4a" preload="none" loop></audio>
+  <p class="notice" role="status"></p>
+</body>
+</html>
